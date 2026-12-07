@@ -4,6 +4,8 @@
 
 [Italiano](README.it.md) · [Français](README.fr.md) · [Español](README.es.md)
 
+<p align="center"><img src="docs/screenshot.png" width="460" alt="The Free Booklet Maker dialog"></p>
+
 Free Booklet Maker turns any document into a saddle-stitched booklet: two pages on each sheet, in the right order to fold, nest and staple. It lives in the **PDF** menu of the macOS Print dialog, so it works from Preview, Pages, Word, your browser — any app that prints.
 
 ![How the pages are arranged on the sheets](docs/imposition.png)

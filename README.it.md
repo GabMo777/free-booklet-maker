@@ -4,6 +4,8 @@
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md)
 
+<p align="center"><img src="docs/screenshot.png" width="460" alt="Il pannello di Free Booklet Maker"></p>
+
 Free Booklet Maker trasforma qualsiasi documento in un libretto a punto metallico: due pagine per foglio, nell'ordine giusto per piegare, inserire i fogli uno nell'altro e graffettare. Si trova nel menu **PDF** della finestra di stampa di macOS, quindi funziona da Anteprima, Pages, Word, dal browser: da qualsiasi app che stampa.
 
 ![Come vengono disposte le pagine sui fogli](docs/imposition.png)

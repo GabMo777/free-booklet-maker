@@ -4,6 +4,8 @@
 
 [English](README.md) · [Italiano](README.it.md) · [Français](README.fr.md)
 
+<p align="center"><img src="docs/screenshot.png" width="460" alt="El cuadro de Free Booklet Maker"></p>
+
 Free Booklet Maker convierte cualquier documento en un folleto grapado por el lomo: dos páginas por hoja, en el orden correcto para doblar, encajar las hojas y grapar. Está en el menú **PDF** del cuadro de impresión de macOS, así que funciona desde Vista Previa, Pages, Word, el navegador: desde cualquier app que imprima.
 
 ![Cómo se colocan las páginas en las hojas](docs/imposition.png)

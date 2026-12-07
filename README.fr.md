@@ -4,6 +4,8 @@
 
 [English](README.md) · [Italiano](README.it.md) · [Español](README.es.md)
 
+<p align="center"><img src="docs/screenshot.png" width="460" alt="La fenêtre de Free Booklet Maker"></p>
+
 Free Booklet Maker transforme n'importe quel document en livret piqué à cheval : deux pages par feuille, dans le bon ordre pour plier, emboîter les feuilles et agrafer. Il se trouve dans le menu **PDF** de la fenêtre d'impression de macOS, donc il fonctionne depuis Aperçu, Pages, Word, le navigateur : depuis toute app qui imprime.
 
 ![Disposition des pages sur les feuilles](docs/imposition.png)
