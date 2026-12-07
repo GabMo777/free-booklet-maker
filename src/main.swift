@@ -8,7 +8,7 @@
 import AppKit
 
 let appName = "Free Booklet Maker"
-let appVersion = "1.0.0"
+let appVersion = "1.0.1"
 let mmToPt: CGFloat = 72.0 / 25.4
 
 // MARK: - Settings
@@ -281,11 +281,22 @@ func prepareApp() {
     }
 }
 
+/// Book icon for the dialogs (SF Symbol in the accent colour); nil on systems older than macOS 12.
+@MainActor
+func bookIcon() -> NSImage? {
+    guard #available(macOS 12.0, *),
+          let symbol = NSImage(systemSymbolName: "book.fill", accessibilityDescription: appName) else { return nil }
+    let config = NSImage.SymbolConfiguration(pointSize: 64, weight: .regular)
+        .applying(NSImage.SymbolConfiguration(paletteColors: [.controlAccentColor]))
+    return symbol.withSymbolConfiguration(config)
+}
+
 @MainActor
 func showError(_ message: String) -> Never {
     prepareApp()
     let alert = NSAlert()
     alert.alertStyle = .warning
+    if let icon = bookIcon() { alert.icon = icon }
     alert.messageText = appName
     alert.informativeText = message
     alert.addButton(withTitle: L(.ok))
@@ -308,6 +319,7 @@ func askSettings(pageCount: Int, paddedCount: Int, sheet: CGSize) -> Settings? {
     lines.append("\(L(.infoBooklet)) \(paperName(cell))")
 
     let alert = NSAlert()
+    if let icon = bookIcon() { alert.icon = icon }
     alert.messageText = appName
     alert.informativeText = lines.joined(separator: "\n") + "\n\n" + L(.hintPaper) + "\n" + L(.hintPrint)
     alert.addButton(withTitle: L(.create))
@@ -345,8 +357,9 @@ func askSettings(pageCount: Int, paddedCount: Int, sheet: CGSize) -> Settings? {
     blanksPopup.addItems(withTitles: BlankPlacement.allCases.map { $0.title })
     let savedBlanks = defaults.object(forKey: "blankPlacement") as? Int ?? BlankPlacement.split.rawValue
     blanksPopup.selectItem(at: min(max(savedBlanks, 0), BlankPlacement.allCases.count - 1))
-    blanksPopup.isEnabled = blanks > 0
-    blanksLabel.textColor = blanks > 0 ? .labelColor : .disabledControlTextColor
+    let blanksChoiceMatters = blanks > 0 && pageCount >= 2   // with one page the blanks always go at the end
+    blanksPopup.isEnabled = blanksChoiceMatters
+    blanksLabel.textColor = blanksChoiceMatters ? .labelColor : .disabledControlTextColor
 
     for view in [innerLabel, innerPopup, coverLabel, coverPopup, creepCheck, blanksLabel, blanksPopup] as [NSView] {
         panel.addSubview(view)

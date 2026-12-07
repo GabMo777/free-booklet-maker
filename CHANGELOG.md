@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-07
+
+- Book icon in the dialogs instead of the generic folder
+- The "Blank pages" menu is disabled for one-page documents, where the choice has no effect
+
 ## 1.0.0 — 2026-12-07
 
 First public release.
